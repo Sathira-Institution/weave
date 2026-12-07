@@ -1,6 +1,6 @@
 # WEAVE Governance Framework — WGF-1.1
 
-**Status:** Founder-approved operating protocol (approval recorded in conversation; central GitHub registration pending)
+**Status:** Founder-approved operating protocol (approval recorded in Decision Register; merge into `main` pending Founder authorization)
 
 **Version:** 1.1
 
@@ -58,7 +58,7 @@ Critical distinctions:
 
 `01-RESEARCH → 02-ARCH_CHECK → 03-BUILD → 04-RED_TEAM → 05-FOUNDER_GATE`
 
-This pipeline is a full lifecycle map, not a mandatory checklist for every minor task. You may skip stages that genuinely do not apply, provided you log the reason. However, any public claim, software release, personal-data handling, or change to locked constraints must go through independent review and Founder approval. Room onboarding is setup only, not a task dispatch.
+This pipeline is a full lifecycle map, not a mandatory checklist for every minor task. You may skip stages that genuinely do not apply, provided you log the reason. However, any public claim, software release, personal-data handling, or change to locked constraints must go through independent review and Founder approval. Room onboarding is setup only, not a task dispatch. The onboarding handshake is required even when no full Work Order is needed.
 
 ## 5. Required WGF-1.1 capsule
 
@@ -94,7 +94,7 @@ Start every room initialization and Work Order reply with:
 
 `HANDSHAKE: [TO_ACTOR] | CANON_CHECK: PASS/FAIL`
 
-- PASS means only that the files you actually inspected show no contradictions with locked rules. Always state which files you checked; PASS does not mean the code is ready to run, eligible for grants, or fully verified.
+- PASS means only that the files you actually inspected show no contradictions with locked rules. Always state which files and available versions or commit references you checked; PASS does not mean the code is ready to run, eligible for grants, or fully verified.
 - If a required file is missing or unreadable, report `CANON_CHECK: FAIL — NOT_VERIFIABLE` for that check (or state clearly what is missing in a partial check). Never pretend you inspected a file you could not open.
 - Raise `CONFLICT_ALERT` only when you find a direct clash with a locked rule. Cite the exact source, section, affected work, and options to fix it. Pause only the conflicting work, not unrelated tasks.
 - Label uninspected external links as `SOURCE-CAND-xx`, never `EVID-xx: VERIFIED`.
@@ -104,7 +104,7 @@ Start every room initialization and Work Order reply with:
 - Minimum Evidence Register fields: `EVID-ID | Claim | Evidence type | Exact source/path/URL | Section/commit | Source date | Verified date | Verification method | Status | Limitations | Reviewer`
 - Evidence statuses: `VERIFIED` (confirmed against the source for that specific narrow claim), `UNVERIFIED`, `MISSING`, `INFERENCE`, `HYPOTHESIS`.
 - Software statuses (track separately): `SPECIFIED`, `IMPLEMENTED`, `TESTED`, `VERIFIED`.
-- Note on hashes: A cryptographic hash proves a file hasn't changed since hashing; it does not prove the information inside is true.
+- Note on hashes: A matching cryptographic hash can establish byte-level consistency against a trusted reference hash; a hash alone does not establish when a file was created, that it has never changed, or that its contents are true.
 - Minimum Decision Register fields: `DEC-ID | Founder decision | Effective date | Scope | Supporting evidence | Replaced decision (if any)`. Never log a team suggestion as a `DEC` entry without Founder approval. Informal direction confirmed in chat can be logged temporarily as `DEC-LOCAL` until formally recorded.
 
 ## 8. Acceptance and handoff
